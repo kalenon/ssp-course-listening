@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN" data-track="track1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Track 1 语音增强听评 · 课程听评</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="study.js" defer></script>
+  <script src="service.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <div class="course"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>语音信号处理</div>
+      <div class="track-label">Track 1 · 语音增强</div>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Track 1 语音增强听评</h1>
+        <p>请比较同一条语音的各个增强版本，综合自然度、语音失真、残余噪声和处理伪影，为整体质量打分。</p>
+      </div>
+      <div class="guide" aria-label="评分参考">
+        <span>评分参考</span>
+        <div class="guide-bands">
+          <span><b>0–19</b>很差</span><span><b>20–39</b>较差</span><span><b>40–59</b>一般</span><span><b>60–79</b>良好</span><span><b>80–100</b>优秀</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="entry" id="entry" aria-labelledby="entry-title">
+      <div>
+        <h2 id="entry-title">开始听评</h2>
+        <p>戴上耳机，调好音量。请在安静环境中完成 <strong id="trial-total"></strong> 条语音的听评。</p>
+        <p id="submit-guide"></p>
+      </div>
+      <form id="entry-form">
+        <label for="listener">听评人姓名</label>
+        <div class="entry-controls">
+          <input id="listener" name="listenerName" type="text" maxlength="120" autocomplete="name" placeholder="请输入你的姓名" required aria-describedby="entry-hint entry-error">
+          <button class="primary" type="submit">进入听评</button>
+        </div>
+        <p id="entry-hint">请填写真实姓名，供老师核对。使用同一浏览器和姓名可以续评。</p>
+        <p class="warning" id="entry-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="session" class="workspace" aria-label="听评任务" hidden>
+      <aside class="side" aria-label="听评进度">
+        <div class="side-header"><h2>听评进度</h2><button class="plain" id="switch-listener">更换姓名</button></div>
+        <div class="progress-label"><span id="progress-text"></span><span id="listener-name"></span></div>
+        <progress id="progress" value="0" aria-label="已完成的语音条数"></progress>
+        <nav id="trial-nav" class="trial-nav" aria-label="切换语音"></nav>
+        <div class="side-footer">
+          <button class="primary download" id="download" disabled></button>
+          <p id="save-status" role="status"></p>
+          <button class="plain" id="save-copy" type="button" hidden>下载评分备份</button>
+        </div>
+      </aside>
+
+      <section class="panel" aria-labelledby="trial-title">
+        <div class="panel-header">
+          <div><h2 id="trial-title" tabindex="-1"></h2><p id="trial-instruction"></p></div>
+          <div class="step-controls"><button class="secondary" id="previous">上一条</button><button class="secondary" id="next">下一条</button></div>
+        </div>
+        <div id="reference"></div>
+        <div id="variants" class="variants"></div>
+        <div class="step-controls bottom-controls"><button class="secondary" id="previous-bottom">上一条</button><button class="secondary" id="next-bottom">下一条</button></div>
+      </section>
+    </section>
+    <noscript>请启用浏览器的 JavaScript 后打开听评页。</noscript>
+  </main>
+</body>
+</html>

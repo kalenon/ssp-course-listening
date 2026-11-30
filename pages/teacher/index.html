@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" data-track="track2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>听评统计 · 教师</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="teacher.css">
+  <script src="service.js" defer></script>
+  <script src="studies.js" defer></script>
+  <script src="teacher.js" defer></script>
+</head>
+<body>
+  <main class="frame">
+    <header class="hero"><div class="hero-copy"><h1>听评统计</h1><p>查看两条赛道的回收情况与听评得分。</p></div></header>
+    <section class="entry" aria-label="教师登录">
+      <form id="teacher-form">
+        <label for="teacher-token">教师访问密钥</label>
+        <div class="entry-controls">
+          <input id="teacher-token" type="password" name="teacher-token" required autocomplete="off">
+          <button id="refresh" class="primary" type="submit">查询最新结果</button>
+        </div>
+        <p id="status" role="status"></p>
+      </form>
+      <div>
+        <label for="mapping">载入队伍对照表（可选）</label>
+        <input id="mapping" type="file" accept="application/json,.json">
+        <p id="mapping-status">在本机读取教师私有对照表。</p>
+      </div>
+    </section>
+    <div id="results" hidden>
+      <section id="track1" class="panel track-summary" aria-label="Track 1 统计"></section>
+      <section id="track2" class="panel track-summary" aria-label="Track 2 统计"></section>
+      <button id="export" class="secondary" type="button">下载评分记录</button>
+      <button id="logout" class="plain" type="button">清除页面上的统计</button>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.entry label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 7px; }
+.track-summary { margin: 16px 0; }
+.track-summary p, .track-summary details { margin-top: 7px; }
+.track-summary h2 { font-size: 21px; }
+.table-wrap { overflow-x: auto; margin-top: 10px; }
+table { width: 100%; min-width: 420px; text-align: left; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 9px; border-bottom: 1px solid var(--border); }
+th { background: var(--wash); }
+summary { cursor: pointer; font-size: 14px; padding: 7px 0; }
+#mapping { width: 100%; font-size: 13px; }
+#status { overflow-wrap: anywhere; }
