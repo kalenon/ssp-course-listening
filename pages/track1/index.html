@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Track 1 语音增强听评 · 课程听评</title>
+  <title>Track 1 语音增强 MUSHRA 听评</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mushra.css">
   <script src="study.js" defer></script>
   <script src="service.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="mushra.js" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -21,7 +22,7 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
         <h1 id="page-title">Track 1 语音增强听评</h1>
-        <p>请比较同一条语音的各个增强版本，综合自然度、语音失真、残余噪声和处理伪影，为整体质量打分。</p>
+        <p>MUSHRA · 对照参考音，比较同一句话的不同版本。结合自然度、语音失真、残余噪声和处理伪影评价整体质量。</p>
       </div>
       <div class="guide" aria-label="评分参考">
         <span>评分参考</span>
@@ -34,8 +35,7 @@
     <section class="entry" id="entry" aria-labelledby="entry-title">
       <div>
         <h2 id="entry-title">开始听评</h2>
-        <p>戴上耳机，调好音量。请在安静环境中完成 <strong id="trial-total"></strong> 条语音的听评。</p>
-        <p id="submit-guide"></p>
+        <p>请戴上耳机，在安静环境中调好音量。熟悉播放和打分后，完成 <strong id="trial-total"></strong> 条正式听评。</p>
       </div>
       <form id="entry-form">
         <label for="listener">听评人姓名</label>
@@ -62,13 +62,28 @@
       </aside>
 
       <section class="panel" aria-labelledby="trial-title">
-        <div class="panel-header">
-          <div><h2 id="trial-title" tabindex="-1"></h2><p id="trial-instruction"></p></div>
-          <div class="step-controls"><button class="secondary" id="previous">上一条</button><button class="secondary" id="next">下一条</button></div>
+        <div class="panel-header"><div><h2 id="trial-title" tabindex="-1"></h2><p id="trial-instruction"></p></div></div>
+        <div class="transport" aria-label="共用播放控制">
+          <div class="playbar">
+            <button class="primary" id="playback" type="button" disabled>播放</button>
+            <input id="position" type="range" min="0" value="0" step="0.01" aria-label="共用播放位置" disabled>
+            <output id="time" for="position">0.00 / 0.00 秒</output>
+          </div>
+          <div class="loopbar">
+            <label><input id="loop" type="checkbox" disabled> 区间循环</label>
+            <label for="loop-start">起点（秒）</label><input id="loop-start" type="number" min="0" step="0.01" value="0" disabled>
+            <label for="loop-end">终点（秒）</label><input id="loop-end" type="number" min="0" step="0.01" value="0" disabled>
+          </div>
+          <p id="player-status" role="status"></p>
+          <button class="secondary" id="retry-player" type="button" hidden>重试加载音频</button>
         </div>
-        <div id="reference"></div>
+        <div class="reference-card variant"><button class="secondary sound-choice" id="reference" type="button" aria-pressed="false" disabled>播放参考音</button><span id="reference-status" class="audio-status">待播放</span></div>
         <div id="variants" class="variants"></div>
-        <div class="step-controls bottom-controls"><button class="secondary" id="previous-bottom">上一条</button><button class="secondary" id="next-bottom">下一条</button></div>
+        <div class="step-controls bottom-controls mushra-nav">
+          <button class="secondary" id="previous" type="button">上一条</button>
+          <button class="secondary" id="next" type="button">下一条</button>
+          <button class="primary" id="begin-formal" type="button" hidden>开始正式听评</button>
+        </div>
       </section>
     </section>
     <noscript>请启用浏览器的 JavaScript 后打开听评页。</noscript>

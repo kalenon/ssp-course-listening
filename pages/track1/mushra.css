@@ -1,0 +1,17 @@
+.transport { margin: 12px 0; border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--wash); }
+.playbar, .loopbar, .reference-card { display: flex; align-items: center; gap: 10px; }
+.playbar { flex-wrap: wrap; }
+#position { flex: 1 1 120px; min-width: 80px; accent-color: var(--accent); }
+#time { font-variant-numeric: tabular-nums; font-size: 13px; white-space: nowrap; }
+.loopbar { flex-wrap: wrap; margin-top: 8px; font-size: 13px; }
+.loopbar input[type="number"] { width: 65px; min-height: 31px; padding: 4px; border: 1px solid var(--border); border-radius: 5px; color: inherit; }
+.loopbar input[type="checkbox"] { accent-color: var(--accent); }
+#player-status { margin-top: 7px; }
+.sound-choice[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
+.sound-choice { min-height: 36px; padding: 5px 9px; }
+.variants { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.variant-header { margin: 0; }
+.mushra-nav { display: flex; justify-content: flex-end; margin-top: 13px; flex-wrap: wrap; }
+.trial-nav { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 790px) { .variants { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .variants { grid-template-columns: 1fr; } }

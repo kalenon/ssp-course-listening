@@ -37,23 +37,29 @@
     if (!records) return;
     for (const [track, study] of Object.entries(stats)) {
       const section = element(track);
-      const selected = records.filter((record) => record.track === track);
       const track1 = track === 'track1';
-      const heading = node('h2', track1 ? 'Track 1 语音增强' : 'Track 2 语音编解码');
+      const trackRecords = records.filter((record) => record.track === track);
+      const selected = trackRecords.filter((record) => !study.version || record.version === study.version);
+      const valid = track1 ? selected.filter((record) => record.mushra?.eligible === true) : selected;
+      const heading = node('h2', track1 ? 'Track 1 语音增强 · MUSHRA' : 'Track 2 语音编解码');
       const panelCounts = study.panels.map((panel) => selected.filter((record) => panel.includes(record.ratings[0]?.sample)).length);
-      section.replaceChildren(heading, node('p', `已收到 ${selected.length} 份完整评分。${panelCounts.map((count, i) => `第 ${i + 1} 组 ${count} 人`).join(' · ')}`));
+      const distribution = track1 ? `计入 ${valid.length} 份，筛除 ${selected.length - valid.length} 份。` :
+        panelCounts.map((count, i) => `第 ${i + 1} 组 ${count} 人`).join(' · ');
+      section.replaceChildren(heading, node('p', `已收到 ${selected.length} 份完整评分。${distribution}`));
+      if (track1 && trackRecords.length !== selected.length) section.append(node('p', `旧版对比听评另有 ${trackRecords.length - selected.length} 份，包含在下载记录里。`));
       if (!selected.length) continue;
 
       const counts = Object.fromEntries(study.systems.map((system) => [system, 0]));
       const sums = { ...counts };
-      for (const { ratings } of selected) {
+      for (const { ratings } of valid) {
         for (const { system, score } of ratings) {
-          sums[system] += score;
+          if (!Object.hasOwn(sums, system)) continue;
+          sums[system] += Math.round(score * 10);
           counts[system] += 1;
         }
       }
-      const means = Object.fromEntries(study.systems.map((system) => [system, sums[system] / counts[system]]));
-      const order = [...study.systems].sort((left, right) => means[right] - means[left]);
+      const means = Object.fromEntries(study.systems.filter((system) => counts[system]).map((system) => [system, sums[system] / (10 * counts[system])]));
+      const order = Object.keys(means).sort((left, right) => means[right] - means[left]);
       const rows = order.map((system) => {
         const ahead = order.filter((other) => sums[other] * counts[system] > sums[system] * counts[other]).length;
         const tied = order.filter((other) => sums[other] * counts[system] === sums[system] * counts[other]).length;
@@ -61,12 +67,17 @@
         const score = track1 ? 20 * (order.length - rank) / (order.length - 1) : 0.30 * means[system];
         return [teams?.[track]?.[system] || `系统 ${system}`, `${rank}`, counts[system], means[system].toFixed(2), score.toFixed(2)];
       });
-      section.append(table(['参评系统', '听评名次', '有效评分', '平均听评分', track1 ? '听评得分 / 20' : '听评得分 / 30'], rows));
+      if (rows.length) section.append(table(['参评系统', '听评名次', '有效评分', '平均听评分', track1 ? '听评得分 / 20' : '听评得分 / 30'], rows));
 
       const details = node('details');
       details.append(node('summary', '查看已提交的姓名和时间'));
-      details.append(table(['听评人姓名', '提交时间'], selected.map((record) => [record.listenerName,
-        record.submittedAt ? new Date(record.submittedAt).toLocaleString('zh-CN') : '—'])));
+      const header = ['听评人姓名', '提交时间'];
+      if (track1) header.push('筛查结果', '隐藏参考低于 90', '中档锚点高于 90');
+      details.append(table(header, selected.map((record) => {
+        const row = [record.listenerName, record.submittedAt ? new Date(record.submittedAt).toLocaleString('zh-CN') : '—'];
+        if (track1) row.push(record.mushra?.eligible ? '计入' : '筛除', record.mushra?.referenceLow ?? '—', record.mushra?.midAnchorHigh ?? '—');
+        return row;
+      })));
       section.append(details);
     }
     element('results').hidden = false;

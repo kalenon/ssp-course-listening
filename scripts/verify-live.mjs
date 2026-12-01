@@ -58,13 +58,20 @@ async function verifyStudentPage(pages, track, workerOrigin) {
   const manifest = await request(new URL('study.js', address), 200, `${track} study manifest`);
   const study = assignment(await manifest.text(), 'listeningStudy');
   assert.equal(study.track, track);
-  assert.equal(study.version, '20261130-v2');
+  assert.equal(study.version, track === 'track1' ? '20261201-mushra-v1' : '20261130-v2');
   const sample = study.panels[0][0];
   assert.match(sample, /^\d{3}$/u);
-  assert.equal(study.systems.length, track === 'track1' ? 6 : 4);
+  assert.equal(study.systems.length, track === 'track1' ? 9 : 4);
+  if (track === 'track1') {
+    assert.equal(study.panels.length, 1);
+    assert.equal(new Set(study.panels[0]).size, 20);
+    assert.ok(study.practice.every((item) => study.panels[0].includes(item)));
+    await request(new URL('player-worklet.js', address), 200, 'MUSHRA synchronized player');
+  }
+  const audioDirectory = track === 'track1' ? 'mushra' : 'audio';
   for (const system of study.reference ? [study.systems[0], 'ref'] : [study.systems[0]]) {
     assert.match(system, /^(?:\d{2}|ref)$/u);
-    const audio = await request(new URL(`audio/${sample}/${system}.wav`, address), 200, `${track} WAV ${system}`);
+    const audio = await request(new URL(`${audioDirectory}/${sample}/${system}.wav`, address), 200, `${track} WAV ${system}`);
     const bytes = Buffer.from(await audio.arrayBuffer());
     assert.ok(bytes.length > 44, `${track} WAV body length`);
     assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
