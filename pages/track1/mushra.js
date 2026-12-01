@@ -2,6 +2,7 @@
   'use strict';
   const study = window.listeningStudy;
   const service = window.listeningService;
+  const workletURL = new URL('player-worklet.js', document.currentScript.src);
   const byId = (id) => document.getElementById(id);
   const variants = byId('variants');
   const playerStatus = byId('player-status');
@@ -104,7 +105,7 @@
       if (!Audio) throw new Error('Web Audio unavailable');
       context = new Audio();
       const awake = context.resume();
-      initialize = Promise.all([context.audioWorklet.addModule('player-worklet.js'), awake]).then(() => {
+      initialize = Promise.all([context.audioWorklet.addModule(workletURL), awake]).then(() => {
         node = new AudioWorkletNode(context, 'synchronized-player', { numberOfInputs: 0, outputChannelCount: [1] });
         node.port.onmessage = receivePlayback;
         node.connect(context.destination);
@@ -297,7 +298,7 @@
     const file = URL.createObjectURL(new Blob([JSON.stringify(payload(), null, 2)], { type: 'application/json' }));
     const link = text('a');
     link.href = file;
-    link.download = `track1_ratings_${study.version}.json`;
+    link.download = `${study.track}_ratings_${study.version}.json`;
     document.body.append(link);
     link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(file), 3000);

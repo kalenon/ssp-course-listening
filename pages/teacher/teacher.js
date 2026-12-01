@@ -38,15 +38,16 @@
     for (const [track, study] of Object.entries(stats)) {
       const section = element(track);
       const track1 = track === 'track1';
+      const mushra = Boolean(study.version);
       const trackRecords = records.filter((record) => record.track === track);
       const selected = trackRecords.filter((record) => !study.version || record.version === study.version);
-      const valid = track1 ? selected.filter((record) => record.mushra?.eligible === true) : selected;
-      const heading = node('h2', track1 ? 'Track 1 语音增强 · MUSHRA' : 'Track 2 语音编解码');
+      const valid = mushra ? selected.filter((record) => record.mushra?.eligible === true) : selected;
+      const heading = node('h2', (track1 ? 'Track 1 语音增强' : 'Track 2 语音编解码') + (mushra ? ' · MUSHRA' : ''));
       const panelCounts = study.panels.map((panel) => selected.filter((record) => panel.includes(record.ratings[0]?.sample)).length);
-      const distribution = track1 ? `计入 ${valid.length} 份，筛除 ${selected.length - valid.length} 份。` :
+      const distribution = mushra ? `计入 ${valid.length} 份，筛除 ${selected.length - valid.length} 份。` :
         panelCounts.map((count, i) => `第 ${i + 1} 组 ${count} 人`).join(' · ');
       section.replaceChildren(heading, node('p', `已收到 ${selected.length} 份完整评分。${distribution}`));
-      if (track1 && trackRecords.length !== selected.length) section.append(node('p', `旧版对比听评另有 ${trackRecords.length - selected.length} 份，包含在下载记录里。`));
+      if (trackRecords.length !== selected.length) section.append(node('p', `旧版对比听评另有 ${trackRecords.length - selected.length} 份，包含在下载记录里。`));
       if (!selected.length) continue;
 
       const counts = Object.fromEntries(study.systems.map((system) => [system, 0]));
@@ -72,10 +73,10 @@
       const details = node('details');
       details.append(node('summary', '查看已提交的姓名和时间'));
       const header = ['听评人姓名', '提交时间'];
-      if (track1) header.push('筛查结果', '隐藏参考低于 90', '中档锚点高于 90');
+      if (mushra) header.push('筛查结果', '隐藏参考低于 90', '中档锚点高于 90');
       details.append(table(header, selected.map((record) => {
         const row = [record.listenerName, record.submittedAt ? new Date(record.submittedAt).toLocaleString('zh-CN') : '—'];
-        if (track1) row.push(record.mushra?.eligible ? '计入' : '筛除', record.mushra?.referenceLow ?? '—', record.mushra?.midAnchorHigh ?? '—');
+        if (mushra) row.push(record.mushra?.eligible ? '计入' : '筛除', record.mushra?.referenceLow ?? '—', record.mushra?.midAnchorHigh ?? '—');
         return row;
       })));
       section.append(details);
