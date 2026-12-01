@@ -36,3 +36,15 @@ jobs:
           path: pages
       - uses: actions/deploy-pages@v4
         id: pages
+      - name: Verify the published pages and scoring service
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.page_url }}
+          LISTENING_API_ORIGIN: ${{ vars.LISTENING_API_ORIGIN }}
+        run: |
+          for attempt in 1 2 3; do
+            if node scripts/verify-live.mjs "$PAGES_URL" "$LISTENING_API_ORIGIN"; then
+              exit 0
+            fi
+            sleep 12
+          done
+          exit 1
