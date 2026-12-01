@@ -65,6 +65,8 @@ async function verifyStudentPage(pages, track, workerOrigin) {
   if (track === 'track1') {
     assert.equal(study.panels.length, 1);
     assert.equal(new Set(study.panels[0]).size, 20);
+    assert.equal(study.practice.length, 2);
+    assert.equal(new Set(study.practice).size, 2);
     assert.ok(study.practice.every((item) => study.panels[0].includes(item)));
     await request(new URL('player-worklet.js', address), 200, 'MUSHRA synchronized player');
   }

@@ -39,8 +39,6 @@ window.listeningStudy = {
   ],
   "practice": [
     "004",
-    "006",
-    "022",
     "036"
   ]
 };
