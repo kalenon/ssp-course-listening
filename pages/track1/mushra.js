@@ -361,7 +361,7 @@
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload()), signal: AbortSignal.timeout(15000),
       });
-      if (result.status === 409) submissionError = '此姓名已有不同的评分，请联系老师核对。';
+      if (result.status === 409) submissionError = '此姓名已有一份不同的评分。请确认姓名，或下载评分备份。';
       else if (!result.ok || (await result.json()).accepted !== true) submissionError = '提交失败，请重试或下载评分备份。';
       else { draft.submitted = true; save(); }
     } catch { submissionError = '提交失败，请重试或下载评分备份。'; }

@@ -106,7 +106,7 @@
     if (state.submitted) message = '评分已收到。';
     else if (submitting) message = '正在提交评分…';
     else if (submissionError) message = submissionError;
-    else if (exported) message = '评分文件已生成，请交给老师。';
+    else if (exported) message = '评分文件已生成。';
     else if (total === samples.length) message = service ? '听评已完成，请提交。' : '听评已完成，请导出评分文件。';
     else if (!canSave) message = '当前浏览器无法续评，请在关闭网页前完成评分。';
     if (saveStatus.textContent !== message) saveStatus.textContent = message;
@@ -269,7 +269,7 @@
   }
 
   byId('trial-total').textContent = study.panels[0].length;
-  byId('submit-guide').textContent = service ? '可以反复播放和切换。完成后直接在线提交评分。' : '可以反复播放和切换。完成后导出评分文件，交给老师。';
+  byId('submit-guide').textContent = service ? '可以反复播放和切换。完成后直接在线提交评分。' : '可以反复播放和切换。完成后导出评分文件。';
   byId('entry-form').addEventListener('submit', (event) => {
     event.preventDefault();
     const name = listenerInput.value.normalize('NFC').replace(/\s+/gu, ' ').trim();
@@ -346,7 +346,7 @@
         signal: AbortSignal.timeout(15000),
       });
       if (response.status === 409) {
-        submissionError = '此姓名已有不同的评分，请联系老师核对。';
+        submissionError = '此姓名已有一份不同的评分。请确认姓名，或下载评分备份。';
       } else if (!response.ok || (await response.json()).accepted !== true) {
         submissionError = '暂时无法提交，请重试或下载评分备份。';
       } else {
